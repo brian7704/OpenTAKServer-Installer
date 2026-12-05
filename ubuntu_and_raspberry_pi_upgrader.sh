@@ -129,7 +129,7 @@ elif [[ "$LATEST_MAJOR" -ne "$INSTALLED_MAJOR" || "$LATEST_MINOR" -ne "$INSTALLE
   echo "${GREEN}Upgrading OpenTAKServer to version ${LATEST_OTS_VERSION}${NC}"
   ~/.opentakserver_venv/bin/pip install opentakserver -U
 
-  if [ "$(grep postgresql ~/ots/config.yml)" -ne 0 ]; then
+  if ! grep -q postgresql ~/ots/config.yml; then
       echo "${GREEN}Migrating from SQLite to PostgreSQL...${NC}"
       sudo apt install postgresql-postgis pgloader
 
